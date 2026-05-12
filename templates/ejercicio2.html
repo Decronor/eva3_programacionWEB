@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-card">
+  <h2>Comparación de Nombres</h2>
+
+  <form method="POST" action="/ejercicio2">
+    <label for="nombre1">Nombre 1:</label>
+    <input type="text" id="nombre1" name="nombre1" required>
+
+    <label for="nombre2">Nombre 2:</label>
+    <input type="text" id="nombre2" name="nombre2" required>
+
+    <label for="nombre3">Nombre 3:</label>
+    <input type="text" id="nombre3" name="nombre3" required>
+
+    <button type="submit" class="btn-submit">Enviar</button>
+  </form>
+
+  {% if nombre_mayor %}
+  <div class="resultados-nombres">
+    <p>El nombre con mayor cantidad de caracteres es: <strong>{{ nombre_mayor }}</strong></p>
+    <p>El nombre tiene: <strong>{{ largo_mayor }}</strong> caracteres.</p>
+  </div>
+  {% endif %}
+
+  <br>
+  <a href="/">Volver al menú</a>
+</div>
+{% endblock %}
